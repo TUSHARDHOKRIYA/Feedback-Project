@@ -46,15 +46,15 @@ body {
   min-height: 100vh;
 }
 
-/* Top Institutional Header Navbar - Matching Teacher Portal Dark Navy Scheme */
+/* Top Institutional Header Navbar - White & Blue Scheme */
 .top-nav {
-  background: var(--navy-dark);
-  color: #ffffff;
+  background: #ffffff;
+  color: var(--navy-dark);
   padding: 0.75rem 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: var(--shadow-md);
+  border-bottom: 1px solid var(--slate-200);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -67,24 +67,18 @@ body {
 }
 
 .brand-logo {
-  background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%);
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 1.1rem;
-  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .university-name {
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 1.05rem;
-  color: #ffffff;
+  color: var(--navy-dark);
   letter-spacing: -0.01em;
 }
 
@@ -93,29 +87,154 @@ body {
   align-items: center;
   gap: 16px;
   font-size: 0.82rem;
-  color: var(--slate-400);
+  color: var(--slate-600);
 }
 
 .network-badge {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  background: var(--primary-light);
+  color: var(--primary);
   padding: 4px 10px;
   border-radius: 12px;
   font-weight: 600;
   font-size: 0.75rem;
 }
 
+.network-badge.offline {
+  background: var(--slate-100);
+  color: var(--slate-600);
+}
+
+.nav-menu-anchor {
+  position: relative;
+  display: flex;
+}
+
+.nav-icon-btn {
+  position: relative;
+  display: inline-flex;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--slate-600);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.nav-icon-btn:hover,
+.nav-icon-btn[aria-expanded="true"] {
+  color: var(--primary);
+}
+
+.nav-unread-count {
+  position: absolute;
+  top: -7px;
+  right: -8px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 15px;
+  text-align: center;
+}
+
+.nav-popover {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: -8px;
+  z-index: 110;
+  width: 280px;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.nav-popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--slate-200);
+  color: var(--navy-dark);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.nav-popover-link {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-popover-list {
+  max-height: 300px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.nav-popover-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--slate-100);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.nav-popover-item strong { color: var(--navy-dark); }
+.nav-popover-item.unread { background: var(--primary-light); }
+
+.nav-popover-empty {
+  padding: 1.25rem 14px;
+  color: var(--slate-600);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.nav-sync-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.nav-sync-btn:hover {
+  background: var(--primary-light);
+}
+
 .avatar-badge {
   width: 34px;
   height: 34px;
+  border: none;
   border-radius: 50%;
   background: var(--primary);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-family: inherit;
   font-weight: 800;
   font-size: 0.82rem;
+  cursor: pointer;
 }
 
 /* Student Profile Sub-bar */
@@ -133,8 +252,8 @@ body {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: var(--navy-surface);
-  color: #ffffff;
+  background: var(--primary-light);
+  color: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -535,6 +654,29 @@ body {
   box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
 }
 
+/* Rating tones: translucent green (agree) -> white (neutral) -> translucent red (disagree) */
+.rate-4 { --rate-bg: rgba(21, 128, 61, 0.22); --rate-bg-strong: rgba(21, 128, 61, 0.4); --rate-border: rgba(21, 128, 61, 0.4); --rate-accent: #15803d; }
+.rate-3 { --rate-bg: rgba(34, 197, 94, 0.12); --rate-bg-strong: rgba(34, 197, 94, 0.28); --rate-border: rgba(34, 197, 94, 0.4); --rate-accent: #16a34a; }
+.rate-2 { --rate-bg: rgba(255, 255, 255, 0.7); --rate-bg-strong: #ffffff; --rate-border: var(--slate-200); --rate-accent: var(--slate-600); }
+.rate-1 { --rate-bg: rgba(248, 113, 113, 0.12); --rate-bg-strong: rgba(248, 113, 113, 0.28); --rate-border: rgba(248, 113, 113, 0.45); --rate-accent: #ef4444; }
+.rate-0 { --rate-bg: rgba(185, 28, 28, 0.2); --rate-bg-strong: rgba(185, 28, 28, 0.38); --rate-border: rgba(185, 28, 28, 0.4); --rate-accent: #b91c1c; }
+
+.option-card-btn[class*="rate-"] {
+  background: var(--rate-bg);
+  border-color: var(--rate-border);
+}
+
+.option-card-btn[class*="rate-"]:hover {
+  background: var(--rate-bg-strong);
+  border-color: var(--rate-accent);
+}
+
+.option-card-btn[class*="rate-"].selected {
+  background: var(--rate-bg-strong);
+  border-color: var(--rate-accent);
+  box-shadow: 0 0 0 2px var(--rate-accent);
+}
+
 .option-card-title {
   font-family: var(--font-heading);
   font-weight: 700;
@@ -577,6 +719,29 @@ body {
   border-color: #a7f3d0;
   color: var(--emerald-600);
   background: var(--emerald-50);
+}
+
+.suggestion-preview {
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius-sm);
+  background: var(--primary-light);
+  color: var(--navy-dark);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.suggestion-preview-label {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--primary);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .suggestion-backdrop {
@@ -774,7 +939,7 @@ body {
 }
 
 .toast {
-  background: var(--navy-dark);
+  background: var(--primary);
   color: #ffffff;
   padding: 10px 16px;
   border-radius: var(--radius-md);
